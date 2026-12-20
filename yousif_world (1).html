@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOUSIF WORLD | تحديات وألعاب</title>
+<style>
+:root{--bg:#070b18;--panel:#111a30;--line:#26395e;--cyan:#39d9ff;--purple:#9872ff;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#20265a 0,transparent 40%),radial-gradient(ellipse at 90% 30%,#102f49 0,transparent 35%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:30px 18px 18px;text-align:center}.logo{font-size:clamp(30px,7vw,58px);font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),#fff,var(--purple));color:transparent;background-clip:text;text-shadow:0 0 35px #39d9ff35}
+.sub{color:#aebbd7;margin-top:8px}.wrap{max-width:1050px;margin:auto;padding:14px 18px 50px}.hero{border:1px solid var(--line);border-radius:24px;padding:24px;background:linear-gradient(135deg,#172344dd,#10172ddd);box-shadow:0 18px 60px #0007;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#4bdcff18;filter:blur(5px);left:-50px;top:-65px}
+h1{font-size:clamp(23px,4vw,36px);margin:0 0 10px}.hero p{color:#bdc9e2;line-height:1.8;margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #345079;background:#0c1730;border-radius:99px;padding:8px 13px;color:#bdeeff;font-size:13px}
+h2{margin:30px 2px 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(150deg,#172440,#0d1428);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0005}.emoji{font-size:30px}.card h3{margin:10px 0 7px}.card p{color:#aebbd7;line-height:1.6;min-height:48px;font-size:14px}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(100deg,#1dbbe7,#7864ef);color:white;font-weight:bold;cursor:pointer;font-size:14px}button:active{transform:scale(.98)}button.secondary{background:#233453;border:1px solid #3a5077}.gamebox{margin-top:16px;display:none}.gamebox.show{display:block}.gamebox input{width:min(180px,100%);padding:12px;border-radius:10px;border:1px solid #49618a;background:#081126;color:white;font-size:18px;text-align:center}.result{margin-top:12px;color:#8feaff;min-height:25px;font-weight:bold}.big{font-size:26px;font-weight:bold;color:#8feaff;margin:12px 0}.footer{text-align:center;color:#7788aa;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<header><div class="logo">YOUSIF WORLD</div><div class="sub">عالم الألعاب والتحديات — اختبر مهارتك!</div></header>
+<main class="wrap">
+<section class="hero"><h1>جاهز للتحدّي؟ ⚡</h1><p>ادخل عالم مليان ألعاب سريعة وأسئلة وذكاء. العب، حسّن نتيجتك، وحاول تتفوّق على رقمك القياسي!</p><div class="stats"><span class="pill">🎮 ألعاب مجانية</span><span class="pill">🏆 تحديات</span><span class="pill">📱 مناسب للموبايل</span></div></section>
+<h2>اختار لعبتك</h2>
+<section class="grid">
+<article class="card"><div class="emoji">🔢</div><h3>خمن الرقم</h3><p>فكّر بذكاء وخمّن الرقم السري من 1 إلى 20.</p><button onclick="openGame('guess')">العب الآن</button></article>
+<article class="card"><div class="emoji">⚡</div><h3>اختبار سرعة التفاعل</h3><p>انتظر الإشارة، واضغط بأسرع ما تقدر!</p><button onclick="openGame('reaction')">ابدأ التحدي</button></article>
+<article class="card"><div class="emoji">🧠</div><h3>تحدي المعلومات</h3><p>جاوب عن أسئلة عامة وشوف كم سؤال تعرف.</p><button onclick="openGame('quiz')">ابدأ الأسئلة</button></article>
+</section>
+<section class="card gamebox" id="game">
+<button class="secondary" onclick="closeGame()">✕ إغلاق اللعبة</button>
+<div id="gamecontent"></div>
+</section>
+<div class="footer">YOUSIF WORLD • صُنع للمتعة والتحدّي</div>
+</main>
+<script>
+const box=document.getElementById('game'),content=document.getElementById('gamecontent');let secret=0,tries=0,reactionStart=0,reactionTimer=null,ready=false,q=0,score=0;
+function openGame(type){box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'start'});
+if(type==='guess'){secret=1+Math.floor(Math.random()*20);tries=0;content.innerHTML='<h2>🔢 خمن الرقم</h2><p>اختر رقم من 1 إلى 20.</p><input id="guessInput" type="number" min="1" max="20" placeholder="رقمك"><button onclick="guess()">تحقق</button><div class="result" id="result"></div>'}
+if(type==='reaction'){ready=false;clearTimeout(reactionTimer);content.innerHTML='<h2>⚡ سرعة التفاعل</h2><p>اضغط الزر، انتظر حتى تتغير الإشارة، وبعدها اضغط مرة ثانية بأسرع ما تقدر.</p><div class="big" id="signal">اضغط «استعد»</div><button id="reactBtn" onclick="react()">استعد</button><div class="result" id="result"></div>'}
+if(type==='quiz'){q=0;score=0;showQuestion()}
+}
+function closeGame(){box.classList.remove('show');clearTimeout(reactionTimer)}
+function guess(){let v=Number(document.getElementById('guessInput').value),r=document.getElementById('result');if(!v||v<1||v>20){r.textContent='اكتب رقم من 1 إلى 20.';return}tries++;r.textContent=v===secret?'🏆 ممتاز! عرفت الرقم بعد '+tries+' محاولة. اضغط «العب الآن» لجولة جديدة.':v<secret?'⬆️ جرّب رقم أكبر.':'⬇️ جرّب رقم أصغر.'}
+function react(){let b=document.getElementById('reactBtn'),s=document.getElementById('signal'),r=document.getElementById('result');if(!ready){b.disabled=true;s.textContent='انتظر اللون الأخضر...';s.style.color='#ffd166';reactionTimer=setTimeout(()=>{ready=true;reactionStart=performance.now();s.textContent='اضغط هسه!';s.style.color='#7dffb2';b.textContent='اضغط!';b.disabled=false},1200+Math.random()*3500)}else{let ms=Math.round(performance.now()-reactionStart);s.textContent='نتيجتك: '+ms+' ms';s.style.color='#8feaff';r.textContent=ms<250?'🔥 سرعة قوية!': 'حلو! حاول تحسّن وقتك.';b.textContent='جرب مرة ثانية';b.onclick=()=>openGame('reaction');ready=false}}
+const questions=[['كم عدد أيام الأسبوع؟',['5','7','9'],1],['أي كوكب نعيش عليه؟',['المريخ','الأرض','زحل'],1],['كم يساوي 6 × 4؟',['24','20','28'],0],['ما الحيوان المعروف بملك الغابة؟',['الفيل','النمر','الأسد'],2]];
+function showQuestion(){if(q>=questions.length){content.innerHTML='<h2>🏆 انتهى التحدي!</h2><div class="big">'+score+' / '+questions.length+'</div><button onclick="openGame(\\'quiz\\')">العب مرة ثانية</button>';return}let a=questions[q];content.innerHTML='<h2>🧠 سؤال '+(q+1)+' من '+questions.length+'</h2><p>'+a[0]+'</p>'+a[1].map((v,i)=>'<p><button class="secondary" onclick="answer('+i+')">'+v+'</button></p>').join('')+'<div class="result" id="result"></div>'}
+function answer(i){if(i===questions[q][2])score++;q++;showQuestion()}
+</script>
+</body></html>
