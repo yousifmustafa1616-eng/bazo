@@ -1,0 +1,2 @@
+# bazo
+My gaming website
